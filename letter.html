@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Apology</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bg-music" src="" loop></audio>
+<audio id="click-sound" src="click.mp3"></audio>
+
+<button id="muteBtn">🔊</button>
+
+<div class="grain"></div>
+
+<div class="letter full-page scrollable">
+  <img class="page-gif" src="cry.gif">
+
+  <h1>i’m really sorry</h1>
+  <p>
+    paro pakhi,<br><br>
+    i’m sorry for hurting you.
+    sorry for not understanding you enough.
+    ami jani ami tmk shobshomoy hurt kori.
+    konoshomoy tomake bujhar try kori na.
+    ami chesta korbo bhalo moto bujhte,
+    shunte, ar tmk kokhono ekla mone hote dite na.
+    ami tomake khub beshi bhalobashi lokkhi.<br><br>
+    i love you so much.<br><br>
+    <span class="forgive">can you forgive me?</span>
+  </p>
+
+  <span class="sign">— toitob</span>
+
+  <button class="next-btn" id="nextBtn">Next →</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+document.getElementById("nextBtn").onclick = () => {
+  startMusic();
+  document.getElementById("click-sound").play();
+  setTimeout(()=>location.href="game.html",300);
+};
+</script>
+
+</body>
+</html>

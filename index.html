@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bg-music" src="bg-music.mp3" loop></audio>
+<audio id="envelope-sound" src="envelope.mp3"></audio>
+
+<button id="muteBtn">🔊</button>
+
+<div class="grain"></div>
+
+<div class="full-page">
+  <h1 class="page-title">MiromoOOOO!!!</h1>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <p class="click-text">boop me pls 💌</p>
+  </div>
+
+  <img class="page-gif" src="envelope.gif">
+</div>
+
+<script src="script.js"></script>
+<script>
+const envelope = document.getElementById("envelope");
+const envelopeSound = document.getElementById("envelope-sound");
+
+envelope.addEventListener("click", () => {
+  startMusic();
+  envelopeSound.play();
+  envelope.classList.add("open");
+  setTimeout(() => location.href="letter.html", 1200);
+});
+</script>
+
+</body>
+</html>

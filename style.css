@@ -1,0 +1,317 @@
+/* Base & Full-page */
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; width:100%; overflow:hidden; }
+body {
+  font-family: 'Dancing Script', cursive;
+  background: linear-gradient(#c3e8f7, #a2d4f1) no-repeat center/cover;
+  color: #2c3e50;
+  position: relative;
+}
+
+/* Full-page container */
+.full-page {
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  overflow:hidden;
+}
+
+/* Grain / vintage overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  background: url("https://i.imgur.com/8pQeN2U.png") repeat;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Sparkles overlay */
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+  animation: twinkle 3s infinite;
+}
+
+/* --------------------- Envelope Page --------------------- */
+.page-title {
+  font-size: 2.2rem;
+  margin-top: 30px;
+  color: #104e8b;
+  text-shadow: 1px 1px 2px #fff;
+}
+
+/* Envelope box */
+.envelope {
+  width: 280px;
+  height: 180px;
+  margin: 50px auto;
+  background: #7fc3f0;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  position: relative;
+  cursor: pointer;
+  animation: float 2.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* Envelope flap */
+.envelope .flap {
+  width: 100%;
+  height: 50%;
+  background: #5da4d1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  transition: all 0.8s;
+}
+.envelope.open .flap {
+  transform: translateY(-100%) rotateX(180deg);
+}
+
+/* Remove old red seal, optional: add subtle glow via pseudo if needed */
+.envelope .seal {
+  display: none; /* removed */
+}
+
+/* Click Me text alignment (fixed at bottom above flap) */
+.envelope .click-text {
+  position: absolute;
+  bottom: 20px; /* moved closer to flap/seal */
+  width: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* --------------------- Letter Page --------------------- */
+.letter.scrollable {
+  max-width: 800px;
+  margin: auto;
+  background: #b2e0f7;
+  border-radius: 10px;
+  padding: 40px;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+p {
+  line-height: 2rem;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+.sign {
+  display: block;
+  text-align: right;
+  font-size: 1.6rem;
+  margin-top: 30px;
+}
+.next-btn {
+  display: block;
+  margin: 30px auto 0;
+  padding: 10px 30px;
+  font-size: 1.5rem;
+  background: #5da4d1;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+.next-btn:hover {
+  transform: scale(1.1);
+}
+
+/* --------------------- Game Page --------------------- */
+#yes-btn, #no-btn {
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin: 20px;
+  transition: transform 0.2s;
+}
+#yes-btn {
+  background: #ff6b81;
+  color: #fff;
+}
+#yes-btn:hover { transform: scale(1.1); }
+#no-btn {
+  background: #104e8b;
+  color: #fff;
+  position: relative;
+}
+
+/* Floating Hearts */
+#hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.floating-heart {
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: 0;
+  z-index: 100;
+  animation: floatUp linear forwards;
+}
+.floating-heart::before,
+.floating-heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+.floating-heart::before { top: -10px; left: 0; }
+.floating-heart::after { left: -10px; top: 0; }
+
+/* --------------------- Animations --------------------- */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-300px) rotate(45deg); opacity: 0; }
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* GIF Images */
+.page-gif {
+  display: block;
+  max-width: 180px;
+  margin: 20px auto;
+  border-radius: 8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{
+  font-family:'Dancing Script',cursive;
+  background:linear-gradient(#c3e8f7,#a2d4f1);
+  color:#2c3e50;
+}
+
+/* Mute Button */
+#muteBtn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:1000;
+  background:#ffffffcc;
+  border:none;
+  border-radius:50%;
+  padding:10px 14px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Full Page */
+.full-page{
+  width:100vw;height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+
+/* Grain */
+.grain{
+  position:fixed;inset:0;
+  background:url("https://i.imgur.com/8pQeN2U.png");
+  opacity:.2;pointer-events:none;
+}
+
+/* Envelope */
+.envelope{
+  width:280px;height:180px;
+  background:#7fc3f0;
+  border-radius:8px;
+  position:relative;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+  cursor:pointer;
+  animation:float 2.5s infinite;
+}
+.flap{
+  width:100%;height:50%;
+  background:#5da4d1;
+  position:absolute;top:0;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  transition:.8s;
+}
+.envelope.open .flap{
+  transform:translateY(-100%) rotateX(180deg);
+}
+.click-text{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  font-size:1.4rem;
+  color:white;
+}
+
+/* Letter */
+.letter{
+  background:#b2e0f7;
+  padding:40px;
+  border-radius:10px;
+  max-width:800px;
+  overflow-y:auto;
+}
+
+/* Buttons */
+.next-btn,#yes-btn,#no-btn{
+  margin:20px;
+  padding:15px 40px;
+  font-size:1.4rem;
+  border:none;border-radius:8px;
+  cursor:pointer;
+}
+#yes-btn{background:#ff6b81;color:white;}
+#no-btn{background:#104e8b;color:white;}
+
+/* Hearts */
+#hearts-container{position:fixed;inset:0;pointer-events:none;}
+.floating-heart{
+  width:20px;height:20px;
+  background:red;
+  position:absolute;
+  transform:rotate(45deg);
+  animation:floatUp 3s linear;
+}
+.floating-heart:before,
+.floating-heart:after{
+  content:"";width:20px;height:20px;
+  background:red;border-radius:50%;
+  position:absolute;
+}
+.floating-heart:before{top:-10px;}
+.floating-heart:after{left:-10px;}
+
+@keyframes float{50%{transform:translateY(-10px);}}
+@keyframes floatUp{
+  to{transform:translateY(-300px) rotate(45deg);opacity:0;}
+}
+
+.page-gif{max-width:180px;margin:20px;}
